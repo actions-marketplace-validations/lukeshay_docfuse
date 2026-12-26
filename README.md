@@ -2,7 +2,7 @@
 
 [![release](https://github.com/lukeshay/docfuse/actions/workflows/release.yml/badge.svg)](https://github.com/lukeshay/docfuse/actions/workflows/release.yml)
 
-A simple Markdown documentation generator, written in [Blood](https://blood-lang.org). Read the [documentation](https://lukeshay.github.io/docfuse) for more information.
+A simple Markdown documentation generator. Read the [documentation](https://lukeshay.github.io/docfuse) for more information.
 
 ## Install
 
@@ -51,11 +51,13 @@ steps:
 
 `--cwd <path>` picks the project folder, and `--verbose` shows each file that's built and served.
 
+To change how a site looks, add a `custom.css` to your docs folder: see [Styling](docs/01-basics/03-styling.md).
+
 Raw HTML in a page is published as it is, so only build docs you trust.
 
 ## Development
 
-You need Blood 0.0.20 and Clang 16 or newer.
+You need [Blood](https://blood-lang.org) 0.0.20 and Clang 16 or newer.
 
 ```sh
 blood pkg fetch
@@ -64,11 +66,7 @@ blood build docfuse.main -o ./docfuse
 python3 test/e2e.py
 ```
 
-The page's HTML is in `src/page.blood`. After changing its classes, rebuild the Tailwind CSS with [Bun](https://bun.sh) and commit `src/styles.blood`:
-
-```sh
-cd assets && bun install && bun run build
-```
+The page's HTML is in `src/page.blood`, and its CSS in `src/styles.blood`.
 
 ### Releasing
 
