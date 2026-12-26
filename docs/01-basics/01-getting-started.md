@@ -7,28 +7,22 @@ section: Basics
 
 ## Installation
 
-### Binary
-
-The best way to install `gocden` is to download the latest binary from the [GitHub Releases](https://githubcom/lukeshay/gocden/releases) page.
+On Linux or macOS:
 
 ```bash
-curl -o gocden.tar.gz https://github.com/lukeshay/gocden/releases/latest/download/<REPLACE>.tar.gz
-
-tar -xvzf gocden.tar.gz
-
-install ./gocden /usr/local/bin
-
-rm gocden.tar.gz gocden
+curl -fsSL https://github.com/lukeshay/gocden/releases/latest/download/install.sh | sh
 ```
 
-### Homebrew
-
-`gocden` can also be installed using our Homebrew tap:
+With Homebrew, on Linux or an Apple silicon Mac:
 
 ```bash
 brew install lukeshay/tap/gocden
+```
 
-brew install gocden
+On Windows, in PowerShell:
+
+```powershell
+irm https://github.com/lukeshay/gocden/releases/latest/download/install.ps1 | iex
 ```
 
 ## Setting Up a New Site
