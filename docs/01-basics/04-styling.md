@@ -1,6 +1,5 @@
 ---
 title: Styling
-section: Basics
 description: Change colors, fonts and sizes, or add your own CSS.
 ---
 
