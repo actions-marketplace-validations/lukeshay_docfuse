@@ -94,6 +94,7 @@ These classes are on every page:
 | `.card-grid`    | Cards side by side                  |
 | `.tabs`         | Group of tabs, each with a `.tab`   |
 | `.zoomed`       | Window that shows a picture larger  |
+| `.diagram`      | Diagram                             |
 | `.copy-button`   | Copy button on a code block         |
 | `.page-links`    | Previous and next links             |
 | `.page-footer`   | Everything below the content        |
