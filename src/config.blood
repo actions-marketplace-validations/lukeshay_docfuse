@@ -19,6 +19,8 @@ pub struct Config {
     /// Shown before the name in the sidebar, and what to use instead in dark mode.
     pub logo: str = ""
     pub logo_dark: str = ""
+    /// Markdown to show at the top of every page.
+    pub banner: str = ""
     /// Where the docs folder can be edited, such as `https://github.com/me/x/edit/main/docs`.
     pub edit_url: str = ""
     /// The account to credit in link previews, such as `@docfuse`.
@@ -106,6 +108,7 @@ pub fn Config.parse(source: str) -> Config fails { Error } {
         image: text(root, "image", "")?,
         logo: text(root, "logo", "")?,
         logo_dark: text(root, "logo_dark", "")?,
+        banner: text(root, "banner", "")?,
         edit_url: text(root, "edit_url", "")?.trim(),
         twitter: twitter_name(text(social, "twitter", "")?),
         social: social_links(social)?,
@@ -145,6 +148,7 @@ url = ''
 image = ''
 logo = ''
 logo_dark = ''
+banner = ''
 edit_url = ''
 
 [social]

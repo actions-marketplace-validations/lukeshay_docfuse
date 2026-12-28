@@ -72,6 +72,7 @@ These classes are on every page:
 
 | Class            | What it is                          |
 | ---------------- | ----------------------------------- |
+| `.banner`        | Announcement, if you set one        |
 | `.sidebar`       | Site name and page list             |
 | `.site-name`     | Site name                           |
 | `.logo`          | Logo beside the name, if you set one |

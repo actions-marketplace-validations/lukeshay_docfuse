@@ -40,6 +40,7 @@ Only `name` is required.
 | `image`            |          | Picture for the [link cards](02-pages.md#link-cards) of pages without their own |
 | `logo`             |          | Picture before the name in the sidebar. See [Logo](#logo)                   |
 | `logo_dark`        |          | Picture to use instead in dark mode                                        |
+| `banner`           |          | Announcement at the top of every page. See [Announcements](#announcements)  |
 | `edit_url`         |          | Where your docs folder can be edited. See [Edit links](#edit-links)         |
 | `build.src`        | `"docs"` | Folder your pages are in                                                   |
 | `build.out`        | `"dist"` | Folder to build the site in. Each build empties it first                   |
@@ -81,6 +82,16 @@ If the logo already has your site's name in it, hide the text in [`custom.css`](
 ```
 
 This isn't the icon in browser tabs. For that, see [Favicon](02-pages.md#favicon).
+
+## Announcements
+
+To tell everyone about something, such as a new version, set `banner`. It's shown at the top of every page:
+
+```toml
+banner = "Version 2 is out! [See what's new](02-guides/03-version-2.md)"
+```
+
+It can have any Markdown that fits on a line. Links start from your docs folder. Remove the setting to take the banner down.
 
 ## Social links
 
