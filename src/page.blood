@@ -29,6 +29,7 @@ pub struct Page {
     pub source: str = ""
     /// Other addresses that go to it, like `href`.
     pub redirects: Vec<str> = []
+    pub draft: bool = false
 }
 
 pub struct Site {
@@ -114,8 +115,9 @@ priv fn nav(site: Site, pages: Vec<Page>, current: str) -> str {
         out.push("            <ul>\n")
         for p in pages {
             if p.section != section { continue }
+            let draft = if p.draft { " <span class=\"draft\">Draft</span>" } else { "" }
             let mark = if p.href == current { " aria-current=\"page\"" } else { "" }
-            out.push("              <li><a href=\"${site.link(p.href)}\"$mark>${escape(p.title)}</a></li>\n")
+            out.push("              <li><a href=\"${site.link(p.href)}\"$mark>${escape(p.title)}$draft</a></li>\n")
         }
         out.push(if section.is_empty() { "            </ul>\n          </section>\n" } else { "            </ul>\n            </details>\n          </section>\n" })
     }

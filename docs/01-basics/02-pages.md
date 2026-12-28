@@ -37,6 +37,7 @@ description: Get everything ready.
 | `image`       | Picture for the page's link card. See [Link cards](#link-cards)                     |
 | `path`        | Address to use instead of the one from the file name, such as `help/faq.html`      |
 | `redirect_from` | Old addresses that go to this page. See [Moving a page](#moving-a-page)           |
+| `draft`       | `true` leaves the page out of your site. See [Drafts](#drafts)                      |
 
 The settings are YAML. You can also use TOML between two `+++` lines, or JSON between two `;;;` lines.
 
@@ -58,6 +59,14 @@ redirect_from:
 Each one gets a small page that sends people to the new address, and tells search engines about it. This works on any web host. For only one address, you can write `redirect_from: guides/install.html`.
 
 If there's already a page or file at an old address, the build stops.
+
+## Drafts
+
+To work on a page before it's ready, add `draft: true` to its front matter. `docfuse dev` shows it, marked as a draft in the sidebar, and `docfuse build` leaves it out.
+
+A link to a draft goes nowhere once it's left out, so it stops the build until you publish the page or remove the link.
+
+`docfuse dev` and `docfuse build` use the same output folder. Run `docfuse build` before you publish, so that no drafts are in it.
 
 ## Markdown
 
