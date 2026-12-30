@@ -3,7 +3,8 @@ namespace docfuse
 /// GitHub-flavored Markdown as HTML. Raw HTML passes through, as the docs folder is trusted: anything
 /// else in it is published as it is.
 pub fn markdown(source: str) -> str {
-    let html = callouts(show_math(with_badges(hide_math(source), plain_markdown)))
+    let (text, marks) = hide_notes(hide_math(source))
+    let html = callouts(show_math(footnotes(with_badges(text, plain_markdown), marks)))
     let out = ""
     let at: u64 = 0
     loop {
