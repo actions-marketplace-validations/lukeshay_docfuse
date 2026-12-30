@@ -35,6 +35,8 @@ description: Get everything ready.
 | `image`       | Picture for the page's link card. See [Link cards](#link-cards)                     |
 | `path`        | Address to use instead of the one from the file name, such as `help/faq.html`      |
 | `redirect_from` | Old addresses that go to this page. See [Moving a page](#moving-a-page)           |
+| `badge`       | Label after the page's name in the sidebar, such as `New`. See [Badges](#badges)     |
+| `badge_variant` | Color of that label, such as `tip`                                                |
 | `draft`       | `true` leaves the page out of your site. See [Drafts](#drafts)                      |
 | `toc`         | `false` hides the page's [table of contents](#table-of-contents)                     |
 | `search`      | `false` leaves the page out of your site's [search](#search)                         |
@@ -80,7 +82,7 @@ let answer = 42;
 ```
 ````
 
-These languages have full support: Blood, C and C++, CSS, Diff, HTML, JavaScript and TypeScript, JSON, Kotlin, Markdown, Objective-C, Python, Rust, shell, SQL, Swift, TOML and YAML. Others such as C#, Go, Java, PHP and Ruby have basic colors. The rest are shown plain.
+These languages have full support: Blood, C and C++, CSS, Diff, HTML, JavaScript and TypeScript, JSON (also JSONC and JSON5), Kotlin, Markdown, Objective-C, PowerShell, Python, Rust, shell (such as Bash), SQL, Swift, TOML and YAML. Others such as C#, Go, Java, PHP and Ruby have basic colors. The rest are shown plain.
 
 To highlight lines, put their numbers in braces after the language. Use `ins` and `del` for lines that are added and removed:
 
@@ -179,6 +181,30 @@ To let readers open and close one, add a `-` after the kind, or a `+` for it to 
 > It puts the pages in order. The number isn't in the address.
 
 This is how Obsidian writes them. GitHub shows these as ordinary quotes.
+
+To add a footnote, put its name in the text, and write the note on a line of its own:
+
+```markdown
+Docfuse builds plain files,[^files] so any web host will do.[^hosts]
+
+[^files]: HTML, CSS and one small script.
+
+[^hosts]: Such as [GitHub Pages](../02-recipes/02-github-pages.md).
+
+    Indent anything else in the note by four spaces.
+```
+
+Docfuse builds plain files,[^files] so any web host will do.[^hosts]
+
+[^files]: HTML, CSS and one small script.
+
+[^hosts]: Such as [GitHub Pages](../02-recipes/02-github-pages.md).
+
+    Indent anything else in the note by four spaces.
+
+The name can be a number or a word without spaces. Readers see numbers, in the order that the notes are first used. The notes are listed at the end of the page, wherever you write them, and each one has a link back to its place in the text.
+
+If you use a name without writing its note, it's shown as you typed it. A note that isn't used isn't shown.
 
 ## Tabs
 
@@ -318,6 +344,32 @@ Install docfuse with **Homebrew** or the install script.
 
 </Card>
 
+## Badges
+
+To label something as new or in beta, use a badge. It can go in a sentence, a heading, a list or a table:
+
+```markdown
+Offline search <Badge text="New" variant="tip" /> works on every page.
+```
+
+Offline search <Badge text="New" variant="tip" /> works on every page.
+
+Choose a color with `variant`. Without one, it's your site's accent color, `default`:
+
+<Badge text="default" /> <Badge text="note" variant="note" /> <Badge text="tip" variant="tip" /> <Badge text="caution" variant="caution" /> <Badge text="danger" variant="danger" /> <Badge text="success" variant="success" />
+
+A badge in a heading isn't part of the heading's link, and isn't shown in the table of contents.
+
+To put one after a page's name in the sidebar, add it to the front matter:
+
+```markdown title="docs/02-guides/01-setup.md" {3-4}
+---
+title: Setup
+badge: New
+badge_variant: tip
+---
+```
+
 ## HTML
 
 HTML in a page is published as you wrote it, so only build docs from people you trust.
@@ -341,6 +393,32 @@ flowchart LR
 Diagrams follow the reader's light or dark setting. If there's a mistake in one, its code is shown instead, and the browser's console says what's wrong.
 
 Mermaid is a big script, so only pages with a diagram load it. It comes from a public server, jsDelivr. To use your own copy, put [`mermaid.min.js`](https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js) at the top of your docs folder.
+
+## Math
+
+To write a formula in a sentence, put its [LaTeX](https://katex.org/docs/supported.html) between `$` signs. For one on its own, use `$$`:
+
+```markdown
+A circle with the radius $r$ has an area of $\pi r^2$.
+
+$$
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+$$
+```
+
+A circle with the radius $r$ has an area of $\pi r^2$.
+
+$$
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+$$
+
+Put `$$` at the start and end of a line, with no blank lines in between. You can also use a `math` code block. This is how GitHub writes formulas too.
+
+Prices such as $5 and $10 and names such as $HOME stay as they are, because a formula has no space just inside its `$` signs, and no letter or number just outside them. If something else is drawn as a formula, put a `\` before its `$`, or put it between backticks. In a table, write `\|` for a `|` in a formula.
+
+If there's a mistake in a formula, its LaTeX is shown instead, and the browser's console says what's wrong.
+
+Formulas are drawn by [KaTeX](https://katex.org), and only pages with one load it. Like Mermaid, it comes from jsDelivr. To use your own copy, add a folder called `katex` to the top of your docs folder. Put `katex.min.js`, `katex.min.css` and the `fonts` folder from [KaTeX's download](https://github.com/KaTeX/KaTeX/releases) in it. Leave out its `README.md`, which would become a page.
 
 ## Links
 
